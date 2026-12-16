@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sample-1",
+    "text": " Data Analyst ",
+    "country": "CA",
+    "workplaceType": "hybrid",
+    "hostedUrl": "https://jobs.lever.co/example/sample-1",
+    "createdAt": 1796331600000,
+    "categories": {"location": "Toronto, ON"},
+    "descriptionPlain": "Long text that must not be stored."
+  },
+  {
+    "id": "sample-2",
+    "text": "Account Manager"
+  }
+]
