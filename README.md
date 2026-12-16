@@ -4,8 +4,12 @@
 
 ## Status
 
-Early. It can read one company's public Lever feed. Daily tracking, more
-sources and skill analysis are not built yet.
+Early. A daily job reads three companies' public Lever feeds and records new
+and closed Canadian postings with data-related titles in `data/postings.csv`.
+Other sources and skill analysis are not built yet.
+
+The title filter is a simple word match (analyst, analytics, data, business
+intelligence), so some analyst roles that are not data roles are included.
 
 ## Run
 
