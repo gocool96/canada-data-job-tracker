@@ -1,21 +1,16 @@
 """Read job postings from a company's public Lever feed."""
 
-import json
 import sys
-import urllib.request
 from datetime import datetime, timezone
+
+from jobtracker.common import fetch_json
 
 FEED_URL = "https://api.lever.co/v0/postings/{company}?mode=json"
 
 
 def fetch_postings(company):
     """Download the raw list of postings for one company."""
-    request = urllib.request.Request(
-        FEED_URL.format(company=company),
-        headers={"User-Agent": "job-tracker"},
-    )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+    return fetch_json(FEED_URL.format(company=company))
 
 
 def to_record(company, posting):

@@ -5,9 +5,14 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from jobtracker.lever import read_company
+from jobtracker import ashby, greenhouse, lever
 
-COMPANIES = ["pointclickcare", "shyftlabs", "achievers"]
+# company -> the feed that hosts its job board
+COMPANIES = {
+    "pointclickcare": lever, "shyftlabs": lever, "achievers": lever,
+    "instacart": greenhouse, "d2l": greenhouse, "stackadapt": greenhouse, "faire": greenhouse,
+    "cohere": ashby, "1password": ashby, "wealthsimple": ashby, "jobber": ashby,
+}
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "postings.csv"
 DATA_TITLE = re.compile(r"analyst|analytics|\bdata\b|business intelligence", re.IGNORECASE)
 COLUMNS = [
@@ -19,6 +24,10 @@ COLUMNS = [
 def is_wanted(record):
     """A Canadian posting with a data-related title."""
     return record["country"] == "CA" and bool(DATA_TITLE.search(record["title"]))
+
+
+def read_company(company):
+    return COMPANIES[company].read_company(company)
 
 
 def load_rows(path):
@@ -63,7 +72,7 @@ def run(companies=COMPANIES, path=DATA_FILE, read=read_company, today=None):
     for company in companies:
         try:
             records = read(company)
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, KeyError) as error:
             print(f"{company}: could not read feed ({error})")
             failed.append(company)
             continue
