@@ -4,9 +4,10 @@
 
 ## Status
 
-Early. A daily job reads three companies' public Lever feeds and records new
+Early. A daily job reads 11 companies' public Lever, Greenhouse and Ashby feeds and records new
 and closed Canadian postings with data-related titles in `data/postings.csv`.
-Other sources and skill analysis are not built yet.
+Skill analysis is not built yet. Greenhouse gives no country field, so
+Canadian postings there are recognised from the location text.
 
 The title filter is a simple word match (analyst, analytics, data, business
 intelligence), so some analyst roles that are not data roles are included.
