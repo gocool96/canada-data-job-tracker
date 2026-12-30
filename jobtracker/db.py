@@ -72,7 +72,7 @@ CITIES = {
     "Toronto": r"toronto",
     "Mississauga": r"mississauga",
     "Vancouver": r"vancouver",
-    "Montreal": r"montr[eé]al",
+    "Montreal": r"montr[e\u00e9]al",
     "Ottawa": r"ottawa",
     "Calgary": r"calgary",
     "Edmonton": r"edmonton",
